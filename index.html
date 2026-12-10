@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Раціональні кур'єри — симуляція мультиагентної системи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Раціональні кур'єри</h1>
+    <p>Симуляція служби доставки: кожен кур'єр — раціональний агент, замовлення розподіляються за протоколом Contract Net.</p>
+  </header>
+
+  <main>
+    <section class="map">
+      <canvas id="world" width="900" height="560" aria-label="Карта міста з агентами"></canvas>
+      <div class="legend">
+        <span><i class="dot idle"></i>вільний</span>
+        <span><i class="dot toPickup"></i>їде по замовлення</span>
+        <span><i class="dot toDropoff"></i>везе замовлення</span>
+        <span><i class="dot charge"></i>заряджається</span>
+        <span><i class="sq open"></i>нове замовлення</span>
+        <span><i class="sq station"></i>зарядна станція</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Налаштування</h2>
+      <label>Кількість агентів: <b id="agentsVal">60</b>
+        <input id="agents" type="range" min="5" max="500" step="5" value="60">
+      </label>
+      <label>Замовлень за такт: <b id="rateVal">0.8</b>
+        <input id="rate" type="range" min="0.1" max="3" step="0.1" value="0.8">
+      </label>
+      <label>Стратегія агентів
+        <select id="strategy">
+          <option value="rational">раціональна (максимум корисності)</option>
+          <option value="random">випадкова (для порівняння)</option>
+        </select>
+      </label>
+      <label>Розподіл замовлень
+        <select id="allocation">
+          <option value="spatial">лише сусідам (просторова сітка)</option>
+          <option value="broadcast">усім агентам (broadcast)</option>
+        </select>
+      </label>
+      <label>Швидкість: <b id="speedVal">2</b> такт/кадр
+        <input id="speed" type="range" min="1" max="20" step="1" value="2">
+      </label>
+      <label>Seed <input id="seed" type="number" value="42"></label>
+      <div class="buttons">
+        <button id="start">▶ Старт</button>
+        <button id="reset">↺ Скинути</button>
+      </div>
+
+      <h2>Показники</h2>
+      <dl id="stats"></dl>
+      <canvas id="chart" width="320" height="140" aria-label="Графік доставлених замовлень"></canvas>
+    </aside>
+  </main>
+
+  <section class="bench">
+    <h2>Замір масштабованості</h2>
+    <p>Запускає симуляцію для різної кількості агентів у двох режимах розподілу і порівнює час такту та кількість повідомлень.</p>
+    <button id="runBench">Запустити замір</button>
+    <div id="benchOut"></div>
+  </section>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
